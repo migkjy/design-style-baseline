@@ -1,0 +1,489 @@
+{
+  "meta": {
+    "name": "Grasy Unified Design System",
+    "description": "Authoritative design contract for the Grasy education tool, harmonizing the Minimal Neutral UI tokens with domain-specific components (matrix editor, analysis charts, chat, toolbars). Intended for AI agents generating new UI or UX flows.",
+    "version": "1.0.0",
+    "updated": "2025-11-18",
+    "primaryUseCases": [
+      "Rapid prototyping of new analysis or comparison workflows",
+      "Ensuring consistency between educational views (relation matrix, co-occurrence analysis, graph)",
+      "Providing single source of truth for tokens, components, interaction states, and content tone"
+    ]
+  },
+  "guidingPrinciples": {
+    "structure": [
+      "Layout lives on a 12-column grid with 24px gutters on desktop (>=1280px) and 16px gutters on tablet/mobile.",
+      "Primary surface containers use generous padding (24–32px) and rounded corners to reinforce the calm educational tone.",
+      "Dense data zones (tables, matrices) align to an 8px sub-grid to keep numeric values legible."
+    ],
+    "lookAndFeel": [
+      "Neutral monochrome base with a single electric accent (#4c5cff) reserved for focus, progress, and key CTAs.",
+      "Soft depth via translucent shadows; avoid skeuomorphic layering.",
+      "Icons are outline-only, 1.8px stroke, and never filled; keep iconography secondary to text."
+    ],
+    "interaction": [
+      "Hover raises background lightness by ~3% or adds a subtle border.",
+      "Active state inverts to dark control background (#111111) with white text/icons.",
+      "Focus ring: 1px solid #4c5cff on light surfaces, 1px solid #f7be48 on dark surfaces for WCAG contrast."
+    ],
+    "toneAndVoice": [
+      "Educational, patient, and directive—avoid marketing language.",
+      "Prefer verbs like \"Compare\", \"Highlight\", \"Explain\" over \"Explore\" or \"Delight\"."
+    ]
+  },
+  "foundations": {
+    "colors": {
+      "background": {
+        "page": "#2f333a",
+        "surface": "#ffffff",
+        "surfaceMuted": "#f7f7f8",
+        "control": "#f3f3f4",
+        "controlDark": "#111111",
+        "graphPanel": "#1f2228",
+        "matrixStripe": "#fafafa"
+      },
+      "text": {
+        "primary": "#111111",
+        "secondary": "#6b6e75",
+        "muted": "#b6b7bc",
+        "inverted": "#ffffff",
+        "success": "#126f3b"
+      },
+      "border": {
+        "default": "#e3e4e6",
+        "muted": "#d4d5d8",
+        "dark": "#1a1a1a",
+        "graph": "#3d4149"
+      },
+      "semantic": {
+        "accent": "#4c5cff",
+        "success": "#3ccf7c",
+        "warning": "#f7be48",
+        "danger": "#ff6363",
+        "info": "#4f8df9"
+      }
+    },
+    "typography": {
+      "fontFamily": "\"Inter\", \"SF Pro\", \"Segoe UI\", sans-serif",
+      "scale": {
+        "xs": {
+          "size": 10,
+          "lineHeight": 14
+        },
+        "sm": {
+          "size": 12,
+          "lineHeight": 16
+        },
+        "body": {
+          "size": 14,
+          "lineHeight": 20
+        },
+        "md": {
+          "size": 16,
+          "lineHeight": 22
+        },
+        "lg": {
+          "size": 18,
+          "lineHeight": 26
+        },
+        "xl": {
+          "size": 24,
+          "lineHeight": 32
+        }
+      },
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "semibold": 600
+      },
+      "usage": {
+        "headings": "Use semibold weight; keep H1 <= 32px to preserve minimal aesthetic.",
+        "labels": "Use size sm with medium weight.",
+        "data": "Use tabular-nums variant when available."
+      }
+    },
+    "spacing": {
+      "scale": {
+        "xxs": 4,
+        "xs": 6,
+        "sm": 10,
+        "md": 14,
+        "lg": 20,
+        "xl": 28,
+        "xxl": 36
+      },
+      "rules": [
+        "Stack components with multiples of 8px; use 20px vertical rhythm between major sections.",
+        "Inside panels use sm/md spacers; cards use md padding with lg gap for internal sections."
+      ]
+    },
+    "radii": {
+      "sm": 6,
+      "md": 10,
+      "lg": 14,
+      "xl": 20,
+      "pill": 999
+    },
+    "elevation": {
+      "none": "none",
+      "card": "0 8px 18px rgba(0, 0, 0, 0.04)",
+      "floating": "0 14px 40px rgba(14, 15, 18, 0.16)",
+      "toolbar": "0 6px 20px rgba(0, 0, 0, 0.08)"
+    },
+    "grid": {
+      "columns": 12,
+      "gutterDesktop": 24,
+      "gutterMobile": 16,
+      "maxWidth": 1440
+    },
+    "motion": {
+      "duration": {
+        "fast": 120,
+        "base": 180,
+        "slow": 260
+      },
+      "easing": {
+        "standard": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "exit": "cubic-bezier(0.4, 0, 1, 1)"
+      },
+      "usage": [
+        "Motion only for context (panel reveal, tooltip).",
+        "Never animate matrix cells individually; animate row fade when filtering."
+      ]
+    }
+  },
+  "stateGuidelines": {
+    "general": {
+      "hover": {
+        "backgroundShift": "+3 lightness",
+        "shadow": "toolbar for floating items, none for text buttons"
+      },
+      "active": {
+        "backgroundColor": "background.controlDark",
+        "textColor": "text.inverted"
+      },
+      "focus": {
+        "outline": "1px solid semantic.accent",
+        "offset": 2
+      },
+      "disabled": {
+        "opacity": 0.45,
+        "textColor": "text.muted",
+        "pointerEvents": "none"
+      }
+    },
+    "dataValidation": {
+      "error": {
+        "borderColor": "semantic.danger",
+        "helperTextColor": "semantic.danger"
+      },
+      "warning": {
+        "borderColor": "semantic.warning",
+        "icon": "lucide-alert-triangle"
+      },
+      "success": {
+        "borderColor": "semantic.success",
+        "icon": "lucide-check"
+      }
+    }
+  },
+  "componentPatterns": {
+    "AppShell": {
+      "pageBackground": "background.page",
+      "contentMaxWidth": 1340,
+      "padding": {
+        "desktop": 32,
+        "tablet": 20,
+        "mobile": 16
+      },
+      "layout": [
+        "Sticky top navigation with floating pill container.",
+        "Primary content grid: left column (sidebar/minitools) 260px, central analysis 1fr, optional right insights 320px.",
+        "Use glassy overlay (rgba(47,51,58,0.92)) for modal scrims."
+      ]
+    },
+    "NavigationTop": {
+      "height": 56,
+      "paddingX": 20,
+      "backgroundColor": "background.surface",
+      "borderRadius": "xl",
+      "shadow": "toolbar",
+      "items": {
+        "gap": 24,
+        "paddingX": 16,
+        "paddingY": 10,
+        "borderRadius": "lg",
+        "default": {
+          "textColor": "text.secondary",
+          "iconColor": "text.secondary",
+          "background": "transparent"
+        },
+        "active": {
+          "textColor": "text.inverted",
+          "iconColor": "text.inverted",
+          "background": "background.controlDark"
+        }
+      }
+    },
+    "SidebarLarge": {
+      "width": 260,
+      "padding": 20,
+      "backgroundColor": "background.surface",
+      "borderRadius": "xl",
+      "sectionGap": 24,
+      "navItem": {
+        "height": 44,
+        "borderRadius": "lg",
+        "iconSize": 18,
+        "labelTypography": "body",
+        "hoverBg": "background.surfaceMuted",
+        "activeBg": "background.controlDark"
+      },
+      "meta": {
+        "miniProfile": {
+          "avatarSize": 32,
+          "statusColor": "semantic.success"
+        }
+      }
+    },
+    "SidebarMini": {
+      "width": 64,
+      "paddingY": 20,
+      "backgroundColor": "background.surface",
+      "itemSize": 44,
+      "iconSize": 18,
+      "activeBg": "background.controlDark"
+    },
+    "ToolbarFloating": {
+      "borderRadius": "xl",
+      "paddingX": 16,
+      "paddingY": 10,
+      "shadow": "floating",
+      "iconButton": {
+        "size": 32,
+        "borderRadius": "lg",
+        "defaultBg": "transparent",
+        "hoverBg": "background.surfaceMuted"
+      },
+      "groupGap": 12
+    },
+    "RichTextToolbar": {
+      "height": 48,
+      "padding": 8,
+      "borderRadius": "lg",
+      "backgroundColor": "background.surface",
+      "shadow": "toolbar",
+      "button": {
+        "size": 32,
+        "borderRadius": "md",
+        "iconColor": "text.secondary",
+        "activeBg": "background.controlDark"
+      }
+    },
+    "PrimaryButton": {
+      "height": 44,
+      "paddingX": 20,
+      "borderRadius": "pill",
+      "font": "typography.scale.body",
+      "default": {
+        "backgroundColor": "semantic.accent",
+        "textColor": "text.inverted"
+      },
+      "hover": {
+        "backgroundColor": "#3d4adb"
+      },
+      "active": {
+        "backgroundColor": "#272f99"
+      }
+    },
+    "SecondaryButton": {
+      "height": 44,
+      "paddingX": 20,
+      "borderRadius": "pill",
+      "border": "1px solid border.default",
+      "textColor": "text.primary",
+      "hoverBg": "background.surfaceMuted"
+    },
+    "IconButton": {
+      "size": 36,
+      "borderRadius": "lg",
+      "background": "transparent",
+      "hoverBg": "background.surfaceMuted",
+      "activeBg": "background.controlDark"
+    },
+    "InputField": {
+      "height": 44,
+      "paddingX": 14,
+      "borderRadius": "lg",
+      "backgroundColor": "background.surfaceMuted",
+      "border": "1px solid border.muted",
+      "placeholderColor": "text.muted",
+      "helperText": {
+        "size": "typography.scale.sm",
+        "color": "text.secondary",
+        "spacingTop": 6
+      }
+    },
+    "TextArea": {
+      "minHeight": 120,
+      "padding": 16,
+      "borderRadius": "lg",
+      "backgroundColor": "background.surface",
+      "border": "1px solid border.default"
+    },
+    "SearchDropdown": {
+      "width": 320,
+      "borderRadius": "lg",
+      "padding": 12,
+      "shadow": "floating",
+      "searchBar": {
+        "height": 36,
+        "backgroundColor": "background.surfaceMuted",
+        "radius": "md"
+      },
+      "option": {
+        "height": 40,
+        "paddingX": 12,
+        "hoverBg": "background.surfaceMuted"
+      }
+    },
+    "ActionBadges": {
+      "height": 42,
+      "paddingX": 12,
+      "borderRadius": "pill",
+      "backgroundColor": "background.surface",
+      "itemGap": 6,
+      "selected": {
+        "backgroundColor": "background.controlDark",
+        "textColor": "text.inverted"
+      }
+    },
+    "RelationMatrix": {
+      "cellSize": 56,
+      "headerBg": "background.surfaceMuted",
+      "cellBg": "background.surface",
+      "stripeBg": "background.matrixStripe",
+      "borderColor": "border.default",
+      "selectedBg": "#eef0ff",
+      "selectedBorder": "1px solid semantic.accent",
+      "valueScale": {
+        "0": "#f3f3f4",
+        "1": "#dfe2ff",
+        "2": "#b7c0ff",
+        "3": "#97a6ff"
+      },
+      "editing": {
+        "inputHeight": 32,
+        "font": "typography.scale.body",
+        "icon": "lucide-edit-3"
+      }
+    },
+    "AnalysisComparisonCard": {
+      "width": "100%",
+      "padding": 20,
+      "borderRadius": "xl",
+      "backgroundColor": "background.surface",
+      "header": {
+        "titleSize": "typography.scale.md",
+        "subtitleSize": "typography.scale.sm"
+      },
+      "body": {
+        "gap": 16,
+        "chartHeight": 220
+      },
+      "statusBadge": {
+        "successBg": "rgba(60, 207, 124, 0.12)",
+        "warningBg": "rgba(247, 190, 72, 0.16)"
+      }
+    },
+    "GraphPanel": {
+      "backgroundColor": "background.graphPanel",
+      "borderRadius": "xl",
+      "padding": 24,
+      "node": {
+        "baseColor": "#4c5cff",
+        "selectedColor": "#ffffff",
+        "selectedStroke": "2px solid #4c5cff"
+      },
+      "edge": {
+        "color": "border.graph",
+        "highlightColor": "semantic.accent",
+        "widthScale": [1, 4]
+      }
+    },
+    "ChatInput": {
+      "height": 64,
+      "backgroundColor": "background.surface",
+      "borderRadius": "xl",
+      "padding": 16,
+      "icons": {
+        "left": ["attach", "image"],
+        "right": "send"
+      },
+      "textarea": {
+        "font": "typography.scale.body",
+        "placeholderColor": "text.secondary"
+      }
+    },
+    "ReplyCard": {
+      "padding": 16,
+      "borderRadius": "lg",
+      "backgroundColor": "background.surface",
+      "shadow": "card",
+      "actions": {
+        "icons": ["Undo", "Explain", "Like", "Share"],
+        "hoverBg": "background.surfaceMuted"
+      }
+    },
+    "Modal": {
+      "maxWidth": 560,
+      "borderRadius": "xl",
+      "padding": 28,
+      "backgroundColor": "background.surface",
+      "shadow": "floating",
+      "headerSpacing": 10,
+      "footerGap": 12
+    },
+    "Toast": {
+      "minWidth": 280,
+      "borderRadius": "lg",
+      "padding": 14,
+      "backgroundColor": "rgba(17, 17, 17, 0.92)",
+      "textColor": "text.inverted",
+      "iconColor": "semantic.accent"
+    }
+  },
+  "contentGuidelines": {
+    "numbers": [
+      "Always show co-occurrence counts with unit labels (e.g., \"3 mentions\").",
+      "Percentages are rounded to whole numbers unless comparing subtle differences (<5%), in which case show one decimal."
+    ],
+    "labels": [
+      "Use sentence case for all navigation and button labels.",
+      "Matrix headers use actor names only—no prefixes or suffixes."
+    ],
+    "emptyStates": {
+      "title": "Introduce the feature purpose in a single declarative sentence.",
+      "description": "Provide 1–2 bullet steps, each beginning with an action verb.",
+      "cta": "Primary button using accent color; optional secondary text button."
+    }
+  },
+  "accessibility": {
+    "contrast": [
+      "Minimum 4.5:1 for body text on light surfaces.",
+      "Accent on white yields 6.7:1; do not reduce saturation."
+    ],
+    "keyboard": [
+      "All interactive elements must have tabindex=0 by default.",
+      "Focus outlines cannot be removed; use accent ring tokens."
+    ],
+    "animations": [
+      "Respect prefers-reduced-motion by disabling translate/scale transitions and fading elements instead."
+    ],
+    "aria": [
+      "Matrix cells with editable values expose aria-role=\"spinbutton\" and announce min=0 max=3.",
+      "Graph nodes expose aria-role=\"button\" with aria-pressed to indicate selection."
+    ]
+  }
+}
+
